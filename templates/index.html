@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pallotti BookLoop | Campus Gateway</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M20 16h16c8 0 12 4 12 12v20H28c-8 0-12-4-12-12V16z' fill='%233b82f6'/%3E%3Cpath d='M28 16h16c8 0 12 4 12 12v20H36c-8 0-12-4-12-12V16z' fill='%236366f1'/%3E%3C/svg%3E" type="image/svg+xml">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .font-book {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .cyber-bg {
+            background-color: #030712;
+            background-image:
+                radial-gradient(
+                    at 70% 10%,
+                    rgba(59, 130, 246, 0.12) 0px,
+                    transparent 50%
+                ),
+                radial-gradient(
+                    at 20% 90%,
+                    rgba(99, 102, 241, 0.08) 0px,
+                    transparent 50%
+                );
+        }
+
+        .book-shadow {
+            box-shadow:
+                -8px 12px 24px -4px rgba(0, 0, 0, 0.8),
+                -2px 0px 6px 0px rgba(255, 255, 255, 0.1) inset;
+        }
+
+        body.light-theme {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        body.light-theme .cyber-bg {
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(at 70% 10%, rgba(59, 130, 246, 0.14) 0px, transparent 50%),
+                radial-gradient(at 20% 90%, rgba(99, 102, 241, 0.12) 0px, transparent 50%);
+        }
+
+        body.light-theme nav {
+            background: rgba(248, 250, 252, 0.88);
+            border-color: #e2e8f0;
+        }
+
+        body.light-theme .theme-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: #e2e8f0;
+            color: #0f172a;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+        }
+
+        body.light-theme .theme-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-color: #e2e8f0;
+            color: #0f172a;
+        }
+
+        body.light-theme .theme-muted {
+            color: #475569;
+        }
+
+        body.light-theme .theme-heading {
+            color: #0f172a;
+        }
+
+        body.light-theme .theme-input {
+            background: #ffffff;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+
+        body.light-theme .rounded-2xl,
+        body.light-theme .rounded-3xl,
+        body.light-theme .rounded-xl {
+            background-color: rgba(255, 255, 255, 0.98);
+            border-color: #e2e8f0;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        }
+
+        body.light-theme section#cover-page {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fbff 45%, #eef4ff 100%);
+            border-color: #dbeafe;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+        }
+
+        body.light-theme section#cover-page .text-slate-400,
+        body.light-theme section#cover-page .text-slate-500,
+        body.light-theme section#cover-page .text-slate-300 {
+            color: #475569 !important;
+        }
+
+        body.light-theme .text-slate-400 {
+            color: #64748b !important;
+        }
+
+        body.light-theme .text-slate-500 {
+            color: #475569 !important;
+        }
+
+        body.light-theme .text-slate-300 {
+            color: #334155 !important;
+        }
+
+        body.light-theme .text-white {
+            color: #0f172a !important;
+        }
+
+        body.light-theme .bg-slate-950\/70,
+        body.light-theme .bg-slate-950\/60,
+        body.light-theme .bg-slate-900\/70,
+        body.light-theme .bg-slate-950,
+        body.light-theme .bg-slate-900,
+        body.light-theme .bg-slate-950\/90 {
+            background-color: rgba(255, 255, 255, 0.96) !important;
+        }
+
+        body.light-theme .border-slate-800,
+        body.light-theme .border-slate-900 {
+            border-color: #e2e8f0 !important;
+        }
+
+        body.light-theme .book-shadow {
+            box-shadow: -6px 10px 24px -6px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        }
+
+        body.light-theme #bookModal .bg-slate-950,
+        body.light-theme #bookModal .bg-slate-900\/70 {
+            background-color: rgba(255, 255, 255, 0.98) !important;
+        }
+    </style>
+</head>
+
+<body class="cyber-bg text-slate-300 min-h-screen antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- =========================
+         NAVIGATION BAR
+    ========================== -->
+    <nav class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-900">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-blue-900/30">
+                    <span class="w-4 h-4 flex items-center justify-center text-base" aria-hidden="true">▣</span>
+                </div>
+
+                <div>
+                    <div class="text-sm font-extrabold text-white tracking-tight">
+                        Pallotti
+                        <span class="text-blue-500 font-medium">
+                            BookLoop
+                        </span>
+                    </div>
+
+                    <div class="text-[9px] font-bold text-slate-500 tracking-widest uppercase">
+                        Campus Gateway
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="hidden md:flex items-center gap-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <a href="#cover-page" class="px-2 py-1 rounded-full transition-all duration-300 hover:text-white hover:bg-blue-500/15 hover:shadow-lg hover:shadow-blue-500/10 hover:-translate-y-0.5">
+                    Home Page
+                </a>
+                <a href="#catalog" class="px-2 py-1 rounded-full transition-all duration-300 hover:text-white hover:bg-blue-500/15 hover:shadow-lg hover:shadow-blue-500/10 hover:-translate-y-0.5">
+                    Browse Books
+                </a>
+                <a href="#students" class="px-2 py-1 rounded-full transition-all duration-300 hover:text-white hover:bg-blue-500/15 hover:shadow-lg hover:shadow-blue-500/10 hover:-translate-y-0.5">
+                    Student Access
+                </a>
+                <a href="#policies" class="px-2 py-1 rounded-full transition-all duration-300 hover:text-white hover:bg-blue-500/15 hover:shadow-lg hover:shadow-blue-500/10 hover:-translate-y-0.5">
+                    Exchange Policies
+                </a>
+                <a href="#departments" class="px-2 py-1 rounded-full transition-all duration-300 hover:text-white hover:bg-blue-500/15 hover:shadow-lg hover:shadow-blue-500/10 hover:-translate-y-0.5">
+                    Departments
+                </a>
+                <a href="#offers" class="flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-amber-300 transition-all duration-300 hover:bg-amber-500/20 hover:text-white hover:-translate-y-0.5 hover:shadow-lg hover:shadow-amber-500/20">
+                    <span class="w-3.5 h-3.5 flex items-center justify-center text-sm" aria-hidden="true">🔔</span>
+                    Offers
+                </a>
+                <button id="themeToggle" type="button" class="flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1.5 text-blue-300 transition-all duration-300 hover:bg-blue-500/20 hover:text-white hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/20" aria-label="Toggle light and dark mode">
+                    <span class="w-3.5 h-3.5 flex items-center justify-center text-sm" aria-hidden="true">🌙</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider">Theme</span>
+                </button>
+                <a href="#students" class="flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1.5 text-blue-300 transition-all duration-300 hover:bg-blue-500/20 hover:text-white hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/20">
+                    <span class="w-3.5 h-3.5 flex items-center justify-center text-sm" aria-hidden="true">↩</span>
+                    Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =========================
+         NOTIFICATION / OFFERS BAR
+    ========================== -->
+    <section id="offers" class="max-w-7xl mx-auto px-6 pt-6">
+        <div class="theme-panel rounded-2xl border border-slate-800/80 p-4 sm:p-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full bg-amber-500/15 flex items-center justify-center text-lg">🔔</div>
+                <div>
+                    <div class="text-[10px] font-extrabold uppercase tracking-[0.3em] text-amber-400">Book Offers</div>
+                    <div class="text-sm font-semibold text-white theme-heading">Semester sale: up to 20% off selected engineering books and free exchange on DBMS.</div>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2 text-[10px] font-bold uppercase tracking-wider">
+                <span class="rounded-full bg-emerald-500/10 px-3 py-1 text-emerald-400">Free Pickup</span>
+                <span class="rounded-full bg-blue-500/10 px-3 py-1 text-blue-400">Limited Stock</span>
+                <span class="rounded-full bg-fuchsia-500/10 px-3 py-1 text-fuchsia-400">Fresh Offers</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+    <main class="max-w-7xl mx-auto px-6 py-6 space-y-12">
+
+        <!-- =========================
+             COVER PAGE / HERO SECTION
+        ========================== -->
+        <section
+            id="cover-page"
+            class="relative rounded-3xl border border-slate-800/80 bg-gradient-to-b from-slate-900/50 via-slate-950/80 to-slate-950 p-8 sm:p-12 overflow-hidden shadow-2xl"
+        >
+            <!-- Background Grid -->
+            <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:4rem_4rem]">
+            </div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+                <!-- LEFT SIDE TEXT -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-[10px] font-bold tracking-wider text-blue-400 uppercase">
+                        <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                        Official Campus Book Exchange Hub • SVPCET
+                    </div>
+
+                    <h1 class="font-book text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.08]">
+                        PALLOTTI <br>
+                        <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
+                            BOOKLOOP
+                        </span>
+                    </h1>
+
+                    <p class="text-xs sm:text-sm text-slate-400 max-w-xl leading-relaxed font-normal">
+                        Your central student portal to exchange, borrow, and lend engineering textbooks, core reference guides, and course materials across departments.
+                    </p>
+
+                    <!-- Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a
+                            href="#catalog"
+                            class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-6 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shadow-blue-600/20 flex items-center gap-2"
+                        >
+                            <span class="w-4 h-4 flex items-center justify-center text-sm" aria-hidden="true">📖</span>
+                            Explore Books Catalog
+                        </a>
+
+                        <a
+                            href="#dropzones"
+                            class="bg-slate-900 hover:bg-slate-850 text-slate-300 border border-slate-800 px-6 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all flex items-center gap-2"
+                        >
+                            <span class="w-4 h-4 flex items-center justify-center text-sm text-blue-400" aria-hidden="true">📍</span>
+                            Drop Zones
+                        </a>
+                    </div>
+                </div>
+
+                <!-- FEATURED BOOK COVER (DBMS IMAGE) -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-xs bg-slate-950/90 rounded-2xl border border-slate-800 p-4 shadow-2xl space-y-3">
+                        <div class="text-[10px] font-extrabold tracking-widest text-slate-500 uppercase flex items-center justify-between">
+                            <span>Featured Cover Page</span>
+                            <span class="text-red-500 font-bold">5th Edition</span>
+                        </div>
+
+                        <!-- DBMS BOOK COVER IMAGE -->
+                        <div class="relative h-80 rounded-lg overflow-hidden bg-slate-950 border border-slate-800 book-shadow">
+                            <img
+                                src="https://covers.openlibrary.org/b/isbn/9780073523323-L.jpg"
+                                alt="Database Management Systems book cover"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+
+                        <div class="space-y-0.5 text-center">
+                            <h4 class="font-book font-bold text-xs text-white">Database System Concepts</h4>
+                            <p class="text-[10px] text-slate-400">7th Edition • ₹650</p>
+                            <p class="text-[10px] text-slate-500">Abraham Silberschatz • Henry Korth</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================
+             CATALOG SECTION
+        ========================== -->
+        <section id="catalog" class="space-y-4 pt-4">
+            <!-- Catalog Header -->
+            <div class="flex items-center justify-between px-1">
+                <div class="text-xs font-extrabold text-slate-400 uppercase tracking-widest">
+                    Available Subject Book Covers
+                </div>
+                <div class="text-[11px] text-blue-400 font-bold hover:underline cursor-pointer">
+                    View All Assets
+                </div>
+            </div>
+
+            <!-- BOOK CARDS GRID -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+
+                <div class="bg-slate-950/60 border border-slate-900 rounded-2xl p-4 flex flex-col justify-between hover:border-slate-800 transition-all group">
+                    <div class="space-y-4">
+                        <div class="relative h-72 rounded-lg overflow-hidden bg-slate-950 border border-slate-800 book-shadow group-hover:scale-[1.02] transition-transform">
+                            <img src="https://covers.openlibrary.org/b/isbn/9780073523323-L.jpg" alt="DBMS book cover" class="w-full h-full object-cover">
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-book font-bold text-xs text-white tracking-tight">Database System Concepts • 7th Edition</h4>
+                                <span class="rounded-full bg-blue-500/10 px-2 py-1 text-[9px] font-bold uppercase text-blue-400">CS Dept</span>
+                            </div>
+                            <p class="text-[10px] text-slate-400">Author: <span class="text-slate-200">Silberschatz, Korth & Sudarshan</span></p>
+                            <p class="text-[10px] text-slate-400">Price: <span class="text-amber-300 font-semibold">₹650</span></p>
+                            <p class="text-[10px] text-emerald-400">Offer: 10% student discount</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-2.5 border-t border-slate-900 flex items-center justify-between text-[10px]">
+                        <span class="text-slate-500 font-medium flex items-center gap-1"><span class="w-3 h-3 flex items-center justify-center text-[10px]" aria-hidden="true">👤</span>UID-25006011</span>
+                        <button class="text-blue-400 hover:text-blue-300 font-bold uppercase tracking-wider cursor-pointer">Request Swap</button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/60 border border-slate-900 rounded-2xl p-4 flex flex-col justify-between hover:border-slate-800 transition-all group">
+                    <div class="space-y-4">
+                        <div class="relative h-72 rounded-lg overflow-hidden bg-slate-950 border border-slate-800 book-shadow group-hover:scale-[1.02] transition-transform">
+                            <img src="https://covers.openlibrary.org/b/isbn/9780131101630-L.jpg" alt="C Programming book cover" class="w-full h-full object-cover">
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-book font-bold text-xs text-white tracking-tight">The C Programming Language • 2nd Edition</h4>
+                                <span class="rounded-full bg-indigo-500/10 px-2 py-1 text-[9px] font-bold uppercase text-indigo-400">First Year</span>
+                            </div>
+                            <p class="text-[10px] text-slate-400">Author: <span class="text-slate-200">Brian W. Kernighan & Dennis Ritchie</span></p>
+                            <p class="text-[10px] text-slate-400">Price: <span class="text-amber-300 font-semibold">₹480</span></p>
+                            <p class="text-[10px] text-emerald-400">Offer: Free campus pickup</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-2.5 border-t border-slate-900 flex items-center justify-between text-[10px]">
+                        <span class="text-slate-500 font-medium flex items-center gap-1"><span class="w-3 h-3 flex items-center justify-center text-[10px]" aria-hidden="true">👤</span>UID-25006021</span>
+                        <button class="text-blue-400 hover:text-blue-300 font-bold uppercase tracking-wider cursor-pointer">Request Swap</button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/60 border border-slate-900 rounded-2xl p-4 flex flex-col justify-between hover:border-slate-800 transition-all group">
+                    <div class="space-y-4">
+                        <div class="relative h-72 rounded-lg overflow-hidden bg-slate-950 border border-slate-800 book-shadow group-hover:scale-[1.02] transition-transform">
+                            <img src="https://covers.openlibrary.org/b/isbn/9781108455145-L.jpg" alt="Mathematics for Machine Learning book cover" class="w-full h-full object-cover">
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-book font-bold text-xs text-white tracking-tight">Mathematics for Machine Learning • 3rd Edition</h4>
+                                <span class="rounded-full bg-fuchsia-500/10 px-2 py-1 text-[9px] font-bold uppercase text-fuchsia-400">IT Dept</span>
+                            </div>
+                            <p class="text-[10px] text-slate-400">Author: <span class="text-slate-200">Marc Peter Deisenroth</span></p>
+                            <p class="text-[10px] text-slate-400">Price: <span class="text-amber-300 font-semibold">₹720</span></p>
+                            <p class="text-[10px] text-emerald-400">Offer: Buy 2 get 1 exchange</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-2.5 border-t border-slate-900 flex items-center justify-between text-[10px]">
+                        <span class="text-slate-500 font-medium flex items-center gap-1"><span class="w-3 h-3 flex items-center justify-center text-[10px]" aria-hidden="true">👤</span>UID-25005088</span>
+                        <button class="text-blue-400 hover:text-blue-300 font-bold uppercase tracking-wider cursor-pointer">Request Swap</button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/60 border border-slate-900 rounded-2xl p-4 flex flex-col justify-between hover:border-slate-800 transition-all group">
+                    <div class="space-y-4">
+                        <div class="relative h-72 rounded-lg overflow-hidden bg-slate-950 border border-slate-800 book-shadow group-hover:scale-[1.02] transition-transform">
+                            <img src="https://covers.openlibrary.org/b/isbn/9781118063330-L.jpg" alt="Operating Systems book cover" class="w-full h-full object-cover">
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-book font-bold text-xs text-white tracking-tight">Operating System Concepts • 4th Edition</h4>
+                                <span class="rounded-full bg-emerald-500/10 px-2 py-1 text-[9px] font-bold uppercase text-emerald-400">CS Dept</span>
+                            </div>
+                            <p class="text-[10px] text-slate-400">Author: <span class="text-slate-200">Abraham Silberschatz</span></p>
+                            <p class="text-[10px] text-slate-400">Price: <span class="text-amber-300 font-semibold">₹710</span></p>
+                            <p class="text-[10px] text-emerald-400">Offer: 15% off for CS students</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-2.5 border-t border-slate-900 flex items-center justify-between text-[10px]">
+                        <span class="text-slate-500 font-medium flex items-center gap-1"><span class="w-3 h-3 flex items-center justify-center text-[10px]" aria-hidden="true">👤</span>UID-25006102</span>
+                        <button class="text-blue-400 hover:text-blue-300 font-bold uppercase tracking-wider cursor-pointer">Request Swap</button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/60 border border-slate-900 rounded-2xl p-4 flex flex-col justify-between hover:border-slate-800 transition-all group">
+                    <div class="space-y-4">
+                        <div class="relative h-72 rounded-lg overflow-hidden bg-slate-950 border border-slate-800 book-shadow group-hover:scale-[1.02] transition-transform">
+                            <img src="https://covers.openlibrary.org/b/isbn/9780133760033-L.jpg" alt="Circuit Theory book cover" class="w-full h-full object-cover">
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-book font-bold text-xs text-white tracking-tight">Electric Circuits • 4th Edition</h4>
+                                <span class="rounded-full bg-amber-500/10 px-2 py-1 text-[9px] font-bold uppercase text-amber-400">EEE Dept</span>
+                            </div>
+                            <p class="text-[10px] text-slate-400">Author: <span class="text-slate-200">James W. Nilsson</span></p>
+                            <p class="text-[10px] text-slate-400">Price: <span class="text-amber-300 font-semibold">₹610</span></p>
+                            <p class="text-[10px] text-emerald-400">Offer: Bundle with lab notes</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-2.5 border-t border-slate-900 flex items-center justify-between text-[10px]">
+                        <span class="text-slate-500 font-medium flex items-center gap-1"><span class="w-3 h-3 flex items-center justify-center text-[10px]" aria-hidden="true">👤</span>UID-25006115</span>
+                        <button class="text-blue-400 hover:text-blue-300 font-bold uppercase tracking-wider cursor-pointer">Request Swap</button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/60 border border-slate-900 rounded-2xl p-4 flex flex-col justify-between hover:border-slate-800 transition-all group">
+                    <div class="space-y-4">
+                        <div class="relative h-72 rounded-lg overflow-hidden bg-slate-950 border border-slate-800 book-shadow group-hover:scale-[1.02] transition-transform">
+                            <img src="https://covers.openlibrary.org/b/isbn/9780073398174-L.jpg" alt="Thermodynamics book cover" class="w-full h-full object-cover">
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-book font-bold text-xs text-white tracking-tight">Engineering Thermodynamics • 2nd Edition</h4>
+                                <span class="rounded-full bg-cyan-500/10 px-2 py-1 text-[9px] font-bold uppercase text-cyan-400">ME Dept</span>
+                            </div>
+                            <p class="text-[10px] text-slate-400">Author: <span class="text-slate-200">Moran & Shapiro</span></p>
+                            <p class="text-[10px] text-slate-400">Price: <span class="text-amber-300 font-semibold">₹560</span></p>
+                            <p class="text-[10px] text-emerald-400">Offer: Semester exchange offer</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-2.5 border-t border-slate-900 flex items-center justify-between text-[10px]">
+                        <span class="text-slate-500 font-medium flex items-center gap-1"><span class="w-3 h-3 flex items-center justify-center text-[10px]" aria-hidden="true">👤</span>UID-25006128</span>
+                        <button class="text-blue-400 hover:text-blue-300 font-bold uppercase tracking-wider cursor-pointer">Request Swap</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================
+             STUDENT ACCESS SECTION
+        ========================== -->
+        <section id="students" class="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+            <div class="rounded-3xl border border-slate-800/80 bg-slate-950/70 p-6 sm:p-8 space-y-6">
+                <div class="space-y-2">
+                    <div class="text-[10px] font-extrabold uppercase tracking-[0.3em] text-blue-400">
+                        Student Access
+                    </div>
+                    <h3 class="text-2xl font-black text-white">
+                        Login or Register to Request Books
+                    </h3>
+                    <p class="text-sm text-slate-400 max-w-2xl">
+                        Students can quickly sign in, create an account, and request available books from their department catalogue.
+                    </p>
+                </div>
+
+                <div class="grid gap-4 md:grid-cols-2">
+                    <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+                        <div class="flex items-center gap-2 text-sm font-bold text-white mb-3">
+                            <span class="w-4 h-4 flex items-center justify-center text-sm text-blue-400" aria-hidden="true">↩</span>
+                            Student Login
+                        </div>
+                        <form class="space-y-3">
+                            <input type="email" placeholder="College email" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500">
+                            <input type="password" placeholder="Password" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500">
+                            <button class="w-full rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-3 py-2.5 text-sm font-bold text-white">Login</button>
+                        </form>
+                    </div>
+
+                    <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+                        <div class="flex items-center gap-2 text-sm font-bold text-white mb-3">
+                            <span class="w-4 h-4 flex items-center justify-center text-sm text-emerald-400" aria-hidden="true">➕</span>
+                            Student Register
+                        </div>
+                        <form class="space-y-3">
+                            <input type="text" placeholder="Full name" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500">
+                            <input type="text" placeholder="Student ID" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500">
+                            <input type="password" placeholder="Create password" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500">
+                            <button class="w-full rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2.5 text-sm font-bold text-emerald-300">Register</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rounded-3xl border border-slate-800/80 bg-gradient-to-br from-blue-600/20 to-indigo-600/10 p-6 sm:p-8 space-y-4">
+                <div class="text-[10px] font-extrabold uppercase tracking-[0.3em] text-blue-400">
+                    Why students use it
+                </div>
+                <ul class="space-y-3 text-sm text-slate-300">
+                    <li class="flex gap-2"><span class="w-4 h-4 flex items-center justify-center text-sm text-emerald-400 mt-0.5" aria-hidden="true">✓</span> Fast exchange for semester books</li>
+                    <li class="flex gap-2"><span class="w-4 h-4 flex items-center justify-center text-sm text-emerald-400 mt-0.5" aria-hidden="true">✓</span> Department-wise access for course material</li>
+                    <li class="flex gap-2"><span class="w-4 h-4 flex items-center justify-center text-sm text-emerald-400 mt-0.5" aria-hidden="true">✓</span> Safe pickup and verified handover nodes</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- =========================
+             EXCHANGE POLICIES
+        ========================== -->
+        <section id="policies" class="rounded-3xl border border-slate-800/80 bg-slate-950/70 p-6 sm:p-8 space-y-5">
+            <div class="space-y-2">
+                <div class="text-[10px] font-extrabold uppercase tracking-[0.3em] text-blue-400">
+                    Exchange Policies
+                </div>
+                <h3 class="text-2xl font-black text-white">
+                    Simple and student-friendly rules
+                </h3>
+            </div>
+
+            <div class="grid gap-4 md:grid-cols-3">
+                <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+                    <h4 class="font-bold text-white mb-2">Condition Check</h4>
+                    <p class="text-sm text-slate-400">Only books in good or fair condition are accepted for exchange.</p>
+                </div>
+                <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+                    <h4 class="font-bold text-white mb-2">Swap Window</h4>
+                    <p class="text-sm text-slate-400">Exchanges are valid before the semester begins and during mid-semester review periods.</p>
+                </div>
+                <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+                    <h4 class="font-bold text-white mb-2">Verification</h4>
+                    <p class="text-sm text-slate-400">All exchanges must be verified at a campus drop zone with student ID.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+             BOOKS BY DEPARTMENT
+        ========================== -->
+        <section id="departments" class="space-y-4">
+            <div class="flex items-center justify-between px-1">
+                <div class="text-xs font-extrabold text-slate-400 uppercase tracking-widest">
+                    Books According to Departments
+                </div>
+            </div>
+
+            <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:bg-slate-900 hover:shadow-2xl hover:shadow-blue-900/20">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-white transition-colors duration-300 hover:text-blue-300">Computer Science</h4>
+                        <span class="rounded-full bg-blue-500/10 px-2.5 py-1 text-[10px] font-bold uppercase text-blue-400">Popular</span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li>• Database System Concepts — 7th Edition — ₹650</li>
+                        <li>• The C Programming Language — 2nd Edition — ₹480</li>
+                        <li>• Operating System Concepts — 4th Edition — ₹710</li>
+                    </ul>
+                    <div class="mt-3 rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                        <div class="text-[10px] font-bold uppercase tracking-[0.25em] text-blue-400">Available Books</div>
+                        <div class="mt-2 text-xs text-slate-400">5 books available • 2 in good condition • 3 new issue</div>
+                    </div>
+                    <button type="button" class="view-books-btn mt-4 w-full rounded-xl border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm font-semibold text-blue-300 transition hover:bg-blue-500/20" data-department="Computer Science">
+                        View Department Books
+                    </button>
+                </div>
+
+                <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-indigo-500/40 hover:bg-slate-900 hover:shadow-2xl hover:shadow-indigo-900/20">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-white transition-colors duration-300 hover:text-indigo-300">Information Technology</h4>
+                        <span class="rounded-full bg-indigo-500/10 px-2.5 py-1 text-[10px] font-bold uppercase text-indigo-400">Trending</span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li>• Data Structures Using C — 3rd Edition — ₹540</li>
+                        <li>• Python Crash Course — 1st Edition — ₹420</li>
+                        <li>• Web Development with HTML/CSS — 2nd Edition — ₹590</li>
+                    </ul>
+                    <div class="mt-3 rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                        <div class="text-[10px] font-bold uppercase tracking-[0.25em] text-indigo-400">Available Books</div>
+                        <div class="mt-2 text-xs text-slate-400">5 books available • 1 offer active</div>
+                    </div>
+                    <button type="button" class="view-books-btn mt-4 w-full rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-3 py-2 text-sm font-semibold text-indigo-300 transition hover:bg-indigo-500/20" data-department="Information Technology">
+                        View Department Books
+                    </button>
+                </div>
+
+                <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/40 hover:bg-slate-900 hover:shadow-2xl hover:shadow-amber-900/20">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-white transition-colors duration-300 hover:text-amber-300">Electrical</h4>
+                        <span class="rounded-full bg-amber-500/10 px-2.5 py-1 text-[10px] font-bold uppercase text-amber-400">Core</span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li>• Electric Circuits — 4th Edition — ₹610</li>
+                        <li>• Signals and Systems — 3rd Edition — ₹690</li>
+                        <li>• Power System Analysis — 2nd Edition — ₹740</li>
+                    </ul>
+                    <div class="mt-3 rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                        <div class="text-[10px] font-bold uppercase tracking-[0.25em] text-amber-400">Available Books</div>
+                        <div class="mt-2 text-xs text-slate-400">5 books available • lab bundle offer</div>
+                    </div>
+                    <button type="button" class="view-books-btn mt-4 w-full rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm font-semibold text-amber-300 transition hover:bg-amber-500/20" data-department="Electrical">
+                        View Department Books
+                    </button>
+                </div>
+
+                <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/40 hover:bg-slate-900 hover:shadow-2xl hover:shadow-emerald-900/20">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-white transition-colors duration-300 hover:text-emerald-300">Mechanical</h4>
+                        <span class="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] font-bold uppercase text-emerald-400">Lab</span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li>• Engineering Thermodynamics — 2nd Edition — ₹560</li>
+                        <li>• Engineering Graphics — 5th Edition — ₹500</li>
+                        <li>• CAD/CAM Concepts — 3rd Edition — ₹660</li>
+                    </ul>
+                    <div class="mt-3 rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                        <div class="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-400">Available Books</div>
+                        <div class="mt-2 text-xs text-slate-400">5 books available • semester exchange</div>
+                    </div>
+                    <button type="button" class="view-books-btn mt-4 w-full rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-500/20" data-department="Mechanical">
+                        View Department Books
+                    </button>
+                </div>
+
+                <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/40 hover:bg-slate-900 hover:shadow-2xl hover:shadow-cyan-900/20">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-white transition-colors duration-300 hover:text-cyan-300">Civil</h4>
+                        <span class="rounded-full bg-cyan-500/10 px-2.5 py-1 text-[10px] font-bold uppercase text-cyan-400">Reference</span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li>• Surveying and Levelling — 3rd Edition — ₹580</li>
+                        <li>• Structural Analysis — 4th Edition — ₹630</li>
+                        <li>• Geotechnical Engineering — 2nd Edition — ₹690</li>
+                    </ul>
+                    <div class="mt-3 rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                        <div class="text-[10px] font-bold uppercase tracking-[0.25em] text-cyan-400">Available Books</div>
+                        <div class="mt-2 text-xs text-slate-400">5 books available • reference set ready</div>
+                    </div>
+                    <button type="button" class="view-books-btn mt-4 w-full rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500/20" data-department="Civil">
+                        View Department Books
+                    </button>
+                </div>
+
+                <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-fuchsia-500/40 hover:bg-slate-900 hover:shadow-2xl hover:shadow-fuchsia-900/20">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-white transition-colors duration-300 hover:text-fuchsia-300">Electronics</h4>
+                        <span class="rounded-full bg-fuchsia-500/10 px-2.5 py-1 text-[10px] font-bold uppercase text-fuchsia-400">Core</span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li>• Digital Logic and Computer Design — 6th Edition — ₹620</li>
+                        <li>• Microprocessor Architecture — 4th Edition — ₹700</li>
+                        <li>• Embedded Systems — 2nd Edition — ₹680</li>
+                    </ul>
+                    <div class="mt-3 rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                        <div class="text-[10px] font-bold uppercase tracking-[0.25em] text-fuchsia-400">Available Books</div>
+                        <div class="mt-2 text-xs text-slate-400">5 books available • new arrivals</div>
+                    </div>
+                    <button type="button" class="view-books-btn mt-4 w-full rounded-xl border border-fuchsia-500/30 bg-fuchsia-500/10 px-3 py-2 text-sm font-semibold text-fuchsia-300 transition hover:bg-fuchsia-500/20" data-department="Electronics">
+                        View Department Books
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+             DROP ZONES
+        ========================== -->
+        <section
+            id="dropzones"
+            class="bg-slate-950 border border-slate-900 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+            <div class="flex items-center gap-2">
+                <span class="w-4 h-4 flex items-center justify-center text-sm text-blue-500 shrink-0" aria-hidden="true">📍</span>
+                <span class="text-xs font-bold text-white tracking-tight">
+                    Verified Handover Nodes:
+                </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:flex gap-3 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                <span class="px-3 py-1 bg-slate-900/50 border border-slate-900 rounded-lg">Library Vault</span>
+                <span class="px-3 py-1 bg-slate-900/50 border border-slate-900 rounded-lg">Canteen Hub</span>
+                <span class="px-3 py-1 bg-slate-900/50 border border-slate-900 rounded-lg">First Year Block D</span>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="bookModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
+        <div class="w-full max-w-6xl max-h-[85vh] overflow-y-auto rounded-3xl border border-slate-800 bg-slate-950 p-4 shadow-2xl sm:p-6">
+            <div class="mb-4 flex items-center justify-between gap-3">
+                <div>
+                    <div id="modalDepartmentLabel" class="text-[10px] font-extrabold uppercase tracking-[0.3em] text-blue-400">Department Catalog</div>
+                    <h3 id="modalTitle" class="text-xl font-black text-white">Available Books</h3>
+                </div>
+                <button id="closeModal" type="button" class="rounded-full border border-slate-700 px-3 py-1.5 text-sm font-semibold text-slate-300 transition hover:bg-slate-800">Close</button>
+            </div>
+            <div id="modalContent" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+        </div>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const bookModal = document.getElementById('bookModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDepartmentLabel = document.getElementById('modalDepartmentLabel');
+        const modalContent = document.getElementById('modalContent');
+        const closeModal = document.getElementById('closeModal');
+        const departmentButtons = document.querySelectorAll('.view-books-btn');
+
+        const departmentBooks = {
+            'Computer Science': [
+                { title: 'Database System Concepts', author: 'Silberschatz, Korth & Sudarshan', edition: '7th Edition', price: '₹650', cover: 'https://covers.openlibrary.org/b/isbn/9780073523323-L.jpg' },
+                { title: 'The C Programming Language', author: 'Brian W. Kernighan', edition: '2nd Edition', price: '₹480', cover: 'https://covers.openlibrary.org/b/isbn/9780131101630-L.jpg' },
+                { title: 'Operating System Concepts', author: 'Abraham Silberschatz', edition: '4th Edition', price: '₹710', cover: 'https://covers.openlibrary.org/b/isbn/9781118063330-L.jpg' },
+                { title: 'Computer Networks', author: 'Andrew S. Tanenbaum', edition: '5th Edition', price: '₹690', cover: 'https://covers.openlibrary.org/b/isbn/9780132126953-L.jpg' },
+                { title: 'Software Engineering', author: 'Roger S. Pressman', edition: '8th Edition', price: '₹760', cover: 'https://covers.openlibrary.org/b/isbn/9780078022128-L.jpg' },
+                { title: 'Data Structures and Algorithms', author: 'Goodrich & Tamassia', edition: '6th Edition', price: '₹730', cover: 'https://covers.openlibrary.org/b/isbn/9781118771334-L.jpg' }
+            ],
+            'Information Technology': [
+                { title: 'Data Structures Using C', author: 'Reema Thareja', edition: '3rd Edition', price: '₹540', cover: 'https://covers.openlibrary.org/b/isbn/9788131775667-L.jpg' },
+                { title: 'Python Crash Course', author: 'Eric Matthes', edition: '1st Edition', price: '₹420', cover: 'https://covers.openlibrary.org/b/isbn/9781593279288-L.jpg' },
+                { title: 'Web Development with HTML/CSS', author: 'Jon Duckett', edition: '2nd Edition', price: '₹590', cover: 'https://covers.openlibrary.org/b/isbn/9781118871648-L.jpg' },
+                { title: 'Discrete Mathematics', author: 'Kenneth Rosen', edition: '6th Edition', price: '₹610', cover: 'https://covers.openlibrary.org/b/isbn/9780073383095-L.jpg' },
+                { title: 'Artificial Intelligence', author: 'Stuart Russell', edition: '4th Edition', price: '₹780', cover: 'https://covers.openlibrary.org/b/isbn/9780134610993-L.jpg' },
+                { title: 'Cloud Computing', author: 'Thomas Erl', edition: '2nd Edition', price: '₹700', cover: 'https://covers.openlibrary.org/b/isbn/9780133387520-L.jpg' },
+                { title: 'Machine Learning', author: 'Tom Mitchell', edition: '3rd Edition', price: '₹760', cover: 'https://covers.openlibrary.org/b/isbn/9781259096952-L.jpg' }
+            ],
+            'Electrical': [
+                { title: 'Electric Circuits', author: 'James W. Nilsson', edition: '4th Edition', price: '₹610', cover: 'https://covers.openlibrary.org/b/isbn/9780133760033-L.jpg' },
+                { title: 'Signals and Systems', author: 'Alan V. Oppenheim', edition: '3rd Edition', price: '₹690', cover: 'https://covers.openlibrary.org/b/isbn/9780138147570-L.jpg' },
+                { title: 'Power System Analysis', author: 'John J. Grainger', edition: '2nd Edition', price: '₹740', cover: 'https://covers.openlibrary.org/b/isbn/9780071776108-L.jpg' },
+                { title: 'Control Systems Engineering', author: 'Norman Nise', edition: '7th Edition', price: '₹720', cover: 'https://covers.openlibrary.org/b/isbn/9781118170519-L.jpg' },
+                { title: 'Electrical Machines', author: 'D. P. Kothari', edition: '5th Edition', price: '₹680', cover: 'https://covers.openlibrary.org/b/isbn/9780070146181-L.jpg' },
+                { title: 'Digital Signal Processing', author: 'Proakis', edition: '4th Edition', price: '₹710', cover: 'https://covers.openlibrary.org/b/isbn/9780131873742-L.jpg' }
+            ],
+            'Mechanical': [
+                { title: 'Engineering Thermodynamics', author: 'Moran & Shapiro', edition: '2nd Edition', price: '₹560', cover: 'https://covers.openlibrary.org/b/isbn/9780073398174-L.jpg' },
+                { title: 'Engineering Graphics', author: 'N. D. Bhatt', edition: '5th Edition', price: '₹500', cover: 'https://covers.openlibrary.org/b/isbn/9789382318620-L.jpg' },
+                { title: 'CAD/CAM Concepts', author: 'Mikell P. Groover', edition: '3rd Edition', price: '₹660', cover: 'https://covers.openlibrary.org/b/isbn/9780136080561-L.jpg' },
+                { title: 'Mechanics of Materials', author: 'Beer & Johnston', edition: '6th Edition', price: '₹700', cover: 'https://covers.openlibrary.org/b/isbn/9780073380285-L.jpg' },
+                { title: 'Fluid Mechanics', author: 'Frank M. White', edition: '8th Edition', price: '₹750', cover: 'https://covers.openlibrary.org/b/isbn/9780073398273-L.jpg' },
+                { title: 'Manufacturing Technology', author: 'P. N. Rao', edition: '4th Edition', price: '₹690', cover: 'https://covers.openlibrary.org/b/isbn/9780070681790-L.jpg' }
+            ],
+            'Civil': [
+                { title: 'Surveying and Levelling', author: 'B. C. Punmia', edition: '3rd Edition', price: '₹580', cover: 'https://covers.openlibrary.org/b/isbn/9788131807918-L.jpg' },
+                { title: 'Structural Analysis', author: 'Hibbeler', edition: '4th Edition', price: '₹630', cover: 'https://covers.openlibrary.org/b/isbn/9780136020608-L.jpg' },
+                { title: 'Geotechnical Engineering', author: 'R. K. Bhandari', edition: '2nd Edition', price: '₹690', cover: 'https://covers.openlibrary.org/b/isbn/9788131808960-L.jpg' },
+                { title: 'Transportation Engineering', author: 'Khanna & Justo', edition: '5th Edition', price: '₹640', cover: 'https://covers.openlibrary.org/b/isbn/9788174091206-L.jpg' },
+                { title: 'Concrete Technology', author: 'M. S. Shetty', edition: '4th Edition', price: '₹620', cover: 'https://covers.openlibrary.org/b/isbn/9788174091206-L.jpg' },
+                { title: 'Environmental Engineering', author: 'Garg & Garg', edition: '3rd Edition', price: '₹670', cover: 'https://covers.openlibrary.org/b/isbn/9788120340245-L.jpg' }
+            ],
+            'Electronics': [
+                { title: 'Digital Logic and Computer Design', author: 'M. Morris Mano', edition: '6th Edition', price: '₹620', cover: 'https://covers.openlibrary.org/b/isbn/9780132145107-L.jpg' },
+                { title: 'Microprocessor Architecture', author: 'Ramesh S. Gaonkar', edition: '4th Edition', price: '₹700', cover: 'https://covers.openlibrary.org/b/isbn/9780136022121-L.jpg' },
+                { title: 'Embedded Systems', author: 'Raj Kamal', edition: '2nd Edition', price: '₹680', cover: 'https://covers.openlibrary.org/b/isbn/9780070667648-L.jpg' },
+                { title: 'VLSI Design', author: 'Debaprasad Das', edition: '3rd Edition', price: '₹710', cover: 'https://covers.openlibrary.org/b/isbn/9788120345371-L.jpg' },
+                { title: 'Analog Electronics', author: 'Jacob Millman', edition: '5th Edition', price: '₹650', cover: 'https://covers.openlibrary.org/b/isbn/9780073380667-L.jpg' },
+                { title: 'Communication Systems', author: 'Simon Haykin', edition: '5th Edition', price: '₹740', cover: 'https://covers.openlibrary.org/b/isbn/9788120340357-L.jpg' }
+            ]
+        };
+
+        function openDepartmentModal(department) {
+            const books = departmentBooks[department] || [];
+            modalDepartmentLabel.textContent = `${department} Catalog`;
+            modalTitle.textContent = `Available Books • ${department}`;
+            modalContent.innerHTML = '';
+
+            books.forEach((book) => {
+                const card = document.createElement('div');
+                card.className = 'rounded-2xl border border-slate-800 bg-slate-900/70 p-3';
+                card.innerHTML = `
+                    <div class="mb-3 h-48 overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+                        <img src="${book.cover}" alt="${book.title} cover" class="h-full w-full object-cover">
+                    </div>
+                    <h4 class="font-book text-sm font-bold text-white">${book.title}</h4>
+                    <p class="mt-1 text-[11px] text-slate-400">Edition: <span class="text-slate-200">${book.edition}</span></p>
+                    <p class="text-[11px] text-slate-400">Author: <span class="text-slate-200">${book.author}</span></p>
+                    <div class="mt-3 flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2 text-[11px]">
+                        <span class="text-slate-400">Price</span>
+                        <span class="font-bold text-amber-300">${book.price}</span>
+                    </div>
+                `;
+                modalContent.appendChild(card);
+            });
+
+            bookModal.classList.remove('hidden');
+            bookModal.classList.add('flex');
+        }
+
+        function closeDepartmentModal() {
+            bookModal.classList.add('hidden');
+            bookModal.classList.remove('flex');
+        }
+
+        departmentButtons.forEach((button) => {
+            button.addEventListener('click', () => openDepartmentModal(button.getAttribute('data-department')));
+        });
+
+        closeModal?.addEventListener('click', closeDepartmentModal);
+        bookModal?.addEventListener('click', (event) => {
+            if (event.target === bookModal) {
+                closeDepartmentModal();
+            }
+        });
+
+        function renderRegistrationSection() {
+            const main = document.querySelector('main');
+            const dropzones = document.querySelector('#dropzones');
+            if (!main || !dropzones) return;
+
+            const registrationSection = document.createElement('section');
+            registrationSection.id = 'book-registration';
+            registrationSection.className = 'rounded-3xl border border-slate-800/80 bg-slate-950/70 p-6 sm:p-8 space-y-6';
+            registrationSection.innerHTML = `
+                <div class="space-y-3">
+                    <div class="text-[10px] font-extrabold uppercase tracking-[0.3em] text-blue-400">Book Registration</div>
+                    <h3 class="text-2xl font-black text-white">Register your book availability</h3>
+                    <p class="text-sm text-slate-400 max-w-2xl">Submit the owner, book, condition, and exchange details so other students can easily request your book.</p>
+                </div>
+                <form id="registrationForm" class="grid gap-4 lg:grid-cols-[1fr_0.95fr]">
+                    <div class="space-y-4">
+                        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 space-y-4">
+                            <div class="text-sm font-bold text-white">Owner Information</div>
+                            <input id="ownerName" name="ownerName" type="text" placeholder="Owner name" required class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500">
+                            <input id="studentId" name="studentId" type="text" placeholder="Student ID" required class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500">
+                            <input id="ownerEmail" name="ownerEmail" type="email" placeholder="College email" required class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500">
+                            <input id="ownerPhone" name="ownerPhone" type="tel" placeholder="Phone number" required class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500">
+                        </div>
+
+                        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 space-y-4">
+                            <div class="text-sm font-bold text-white">Book Details</div>
+                            <input id="bookTitle" name="bookTitle" type="text" placeholder="Book title" required class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500">
+                            <input id="bookAuthor" name="bookAuthor" type="text" placeholder="Author" required class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500">
+                            <input id="bookISBN" name="bookISBN" type="text" placeholder="ISBN" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500">
+                            <div class="grid gap-4 sm:grid-cols-2">
+                                <input id="bookEdition" name="bookEdition" type="text" placeholder="Edition" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500">
+                                <input id="bookDepartment" name="bookDepartment" type="text" placeholder="Department" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500">
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 space-y-4">
+                            <div class="text-sm font-bold text-white">Book Condition</div>
+                            <select id="bookCondition" name="bookCondition" required class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500">
+                                <option value="" disabled selected>Select condition</option>
+                                <option value="New">New</option>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                                <option value="Worn">Worn</option>
+                            </select>
+                            <textarea id="conditionNotes" name="conditionNotes" rows="3" placeholder="Condition notes (optional)" class="w-full rounded-2xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 space-y-4">
+                            <div class="text-sm font-bold text-white">Exchange Preferences</div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Preferred method</label>
+                            <select id="exchangeMethod" name="exchangeMethod" required class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500">
+                                <option value="" disabled selected>Select exchange method</option>
+                                <option value="Swap with another book">Swap with another book</option>
+                                <option value="Campus pickup">Campus pickup</option>
+                                <option value="Drop-off at library">Drop-off at library</option>
+                                <option value="Digital handover info">Digital handover info</option>
+                            </select>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Preferred pickup zone</label>
+                            <input id="pickupLocation" name="pickupLocation" type="text" placeholder="Library Vault, Canteen Hub, Block D" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500">
+                        </div>
+
+                        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 space-y-4">
+                            <div class="text-sm font-bold text-white">Preview & Submit</div>
+                            <div class="text-sm text-slate-400">Review the fields and submit your book availability information for immediate campus visibility.</div>
+                            <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-3 text-sm font-bold text-white uppercase tracking-wider transition hover:from-blue-500 hover:to-indigo-500">Submit Availability</button>
+                            <p id="formMessage" class="text-sm text-emerald-300 hidden"></p>
+                        </div>
+
+                        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 min-h-[260px]">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="text-sm font-bold text-white">Recent submissions</div>
+                                <button id="clearRegistrations" type="button" class="text-[11px] font-bold uppercase tracking-wider text-blue-400 hover:text-blue-300">Clear all</button>
+                            </div>
+                            <div id="submissionList" class="space-y-3 text-sm text-slate-300"></div>
+                        </div>
+                    </div>
+                </form>
+            `;
+
+            main.insertBefore(registrationSection, dropzones);
+
+            const registrationForm = registrationSection.querySelector('#registrationForm');
+            const formMessage = registrationSection.querySelector('#formMessage');
+            const submissionList = registrationSection.querySelector('#submissionList');
+            const clearButton = registrationSection.querySelector('#clearRegistrations');
+            const storageKey = 'bookloop-registrations';
+            const storedRegistrations = JSON.parse(localStorage.getItem(storageKey) || '[]');
+
+            function saveRegistrations(registrations) {
+                localStorage.setItem(storageKey, JSON.stringify(registrations.slice(0, 20)));
+            }
+
+            function formatSubmission(submission) {
+                return `
+                    <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3">
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <div class="font-bold text-white">${submission.bookTitle}</div>
+                                <div class="text-[11px] text-slate-400">${submission.bookAuthor} • ${submission.bookEdition || 'Edition N/A'}</div>
+                            </div>
+                            <span class="text-[10px] uppercase tracking-[0.28em] text-slate-500">${submission.bookCondition}</span>
+                        </div>
+                        <div class="mt-3 grid gap-2 text-[11px] text-slate-400 sm:grid-cols-2">
+                            <div>Owner: <span class="text-slate-200">${submission.ownerName}</span></div>
+                            <div>Exchange: <span class="text-slate-200">${submission.exchangeMethod}</span></div>
+                            <div>Department: <span class="text-slate-200">${submission.bookDepartment || 'General'}</span></div>
+                            <div>Pickup: <span class="text-slate-200">${submission.pickupLocation || 'Any Campus Zone'}</span></div>
+                        </div>
+                        <div class="mt-3 text-[10px] text-slate-500">Submitted: ${submission.submittedAt}</div>
+                    </div>
+                `;
+            }
+
+            function renderSubmissions(registrations) {
+                if (!submissionList) return;
+                submissionList.innerHTML = registrations.length
+                    ? registrations.map(formatSubmission).join('')
+                    : '<p class="text-sm text-slate-500">No registrations yet. Submit your book availability to make it visible.</p>';
+            }
+
+            function showMessage(text, success = true) {
+                if (!formMessage) return;
+                formMessage.textContent = text;
+                formMessage.classList.toggle('text-emerald-300', success);
+                formMessage.classList.toggle('text-rose-300', !success);
+                formMessage.classList.remove('hidden');
+                if (success) {
+                    setTimeout(() => formMessage.classList.add('hidden'), 5000);
+                }
+            }
+
+            function validateForm(data) {
+                if (!data.ownerName.trim() || !data.studentId.trim() || !data.ownerEmail.trim() || !data.ownerPhone.trim() || !data.bookTitle.trim() || !data.bookAuthor.trim() || !data.bookCondition || !data.exchangeMethod) {
+                    showMessage('Please complete all required fields before submitting.', false);
+                    return false;
+                }
+                return true;
+            }
+
+            registrationForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const formData = new FormData(registrationForm);
+                const submission = {
+                    ownerName: formData.get('ownerName')?.toString().trim() || '',
+                    studentId: formData.get('studentId')?.toString().trim() || '',
+                    ownerEmail: formData.get('ownerEmail')?.toString().trim() || '',
+                    ownerPhone: formData.get('ownerPhone')?.toString().trim() || '',
+                    bookTitle: formData.get('bookTitle')?.toString().trim() || '',
+                    bookAuthor: formData.get('bookAuthor')?.toString().trim() || '',
+                    bookISBN: formData.get('bookISBN')?.toString().trim() || '',
+                    bookEdition: formData.get('bookEdition')?.toString().trim() || '',
+                    bookDepartment: formData.get('bookDepartment')?.toString().trim() || '',
+                    bookCondition: formData.get('bookCondition')?.toString() || '',
+                    conditionNotes: formData.get('conditionNotes')?.toString().trim() || '',
+                    exchangeMethod: formData.get('exchangeMethod')?.toString() || '',
+                    pickupLocation: formData.get('pickupLocation')?.toString().trim() || '',
+                    submittedAt: new Date().toLocaleString(),
+                };
+
+                if (!validateForm(submission)) return;
+                storedRegistrations.unshift(submission);
+                saveRegistrations(storedRegistrations);
+                renderSubmissions(storedRegistrations);
+                registrationForm.reset();
+                showMessage('Book availability submitted successfully!');
+            });
+
+            clearButton?.addEventListener('click', () => {
+                localStorage.removeItem(storageKey);
+                storedRegistrations.length = 0;
+                renderSubmissions(storedRegistrations);
+                showMessage('All registrations cleared.', true);
+            });
+
+            renderSubmissions(storedRegistrations);
+        }
+
+        renderRegistrationSection();
+
+        function setTheme(theme) {
+            body.classList.toggle('light-theme', theme === 'light');
+            if (themeToggle) {
+                const icon = themeToggle.querySelector('span');
+                if (icon) {
+                    icon.textContent = theme === 'light' ? '☀️' : '🌙';
+                }
+            }
+            localStorage.setItem('bookloop-theme', theme);
+        }
+
+        const savedTheme = localStorage.getItem('bookloop-theme');
+        const initialTheme = savedTheme || 'dark';
+        setTheme(initialTheme);
+
+        themeToggle?.addEventListener('click', () => {
+            const nextTheme = body.classList.contains('light-theme') ? 'dark' : 'light';
+            setTheme(nextTheme);
+        });
+    </script>
+
+</body>
+</html>
+
